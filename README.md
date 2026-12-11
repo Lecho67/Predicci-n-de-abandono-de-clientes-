@@ -26,7 +26,7 @@ La predicción final combina ambas señales: la probabilidad del modelo de compo
 6. Los resultados quedan en DynamoDB (tabla `predicciones`) y en S3 (`resultados/resultados.csv`, `resultados/metricas_f1.json`).
 7. `consultar-top-riesgo` (λ4) expone, vía API Gateway, la consulta de los clientes de mayor riesgo.
 
-**Extensiones:** alertas por Amazon SNS cuando un cliente supera el umbral de riesgo, y extracción de texto con Amazon Textract para tickets que llegan como imagen escaneada.
+**Extensiones:** alertas por Amazon SNS cuando un cliente supera el umbral de riesgo, extracción de texto con Amazon Textract para tickets que llegan como imagen escaneada, y una alarma de Amazon CloudWatch sobre la cola de ejecuciones fallidas.
 
 ## Funciones Lambda
 
@@ -42,9 +42,9 @@ La predicción final combina ambas señales: la probabilidad del modelo de compo
 
 | Predicción | F1 (clase churn) | Precisión | Recall |
 |---|---|---|---|
-| Modelo solo (umbral 0.5) | 0.69 | 0.77 | 0.63 |
-| Predicción final combinada | 0.7146 | 0.759 | 0.675 |
+| Modelo solo (umbral 0.5) | 0.6890 | 0.7675 | 0.6250 |
+| Predicción final combinada | 0.7517 | 0.7267 | 0.7786 |
 
 ## Documento de entrega
 
-El documento completo del proyecto (arquitectura, decisiones de diseño, resultados, costos y lecciones aprendidas) está en [`docs/Proyecto_Final_Pendiente_NombreGrupo.docx`](docs/Proyecto_Final_Pendiente_NombreGrupo.docx).
+El documento completo del proyecto (arquitectura, decisiones de diseño, resultados, costos y lecciones aprendidas) está en [`docs/Proyecto_Final_Equipo_Abandono_Cero_.docx`](docs/Proyecto_Final_Equipo_Abandono_Cero_.docx).
